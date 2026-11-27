@@ -781,14 +781,16 @@ AC_ARG_WITH(system-editline,
 READLINE=edit	# builtin default
 XE_SAVE_ENV()
 if test "$STD_EDITLINE" = "true"; then
-  AC_CHECK_LIB(edit, readline, [READLINE=edit EDITLINE_FLG=Y],
-    AC_CHECK_LIB(editline, readline, [READLINE=editline EDITLINE_FLG=Y],
-      AC_CHECK_LIB(readline, readline, [READLINE=readline EDITLINE_FLG=Y],
-        [STD_EDITLINE=false
-         if test "$EDITLINE_FLG" = "Y"; then
-           AC_MSG_WARN([[[--with-system-editline specified, not found. Using bundled editline]]])
-		 fi
-           ])))
+  AC_CHECK_LIB([edit], [readline], [READLINE=edit EDITLINE_FLG=Y], [
+    AC_CHECK_LIB([editline], [readline], [READLINE=editline EDITLINE_FLG=Y], [
+      AC_CHECK_LIB([readline], [readline], [READLINE=readline EDITLINE_FLG=Y], [
+        STD_EDITLINE=false
+        if test "$EDITLINE_FLG" = "Y"; then
+          AC_MSG_WARN([--with-system-editline specified, not found. Using bundled editline])
+        fi
+      ])
+    ])
+  ])
 fi
 XE_RESTORE_ENV()
 
